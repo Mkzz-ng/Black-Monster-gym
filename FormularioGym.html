@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscripción - Black Monster Gym</title>
+     <a href="indexGym.html" class="cta-button">Regresar</a>
+    
+    <style>
+        :root {
+            --black: #121212;
+            --dark-red: #8B0000;
+            --red: #D10000;
+            --light-red: #FF2E2E;
+            --gray: #2A2A2A;
+            --light-gray: #E0E0E0;
+            --white: #F5F5F5;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: var(--black);
+            color: var(--white);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background-color: var(--black);
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 2px solid var(--red);
+        }
+        .cta-button {
+            text-align: center;
+            display: inline-block;
+            background-color: var(--red);
+            color: var(--white);
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--light-red);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .logo h1 {
+            font-size: 3rem;
+            color: var(--red);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        
+        .logo p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            color: var(--light-gray);
+            margin-top: 0.5rem;
+        }
+        
+        .registration-container {
+            max-width: 800px;
+            margin: 3rem auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+        
+        .registration-box {
+            background-color: var(--gray);
+            border-radius: 10px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border-top: 5px solid var(--red);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--red);
+            text-transform: uppercase;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--light-gray);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--black);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--white);
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+        
+        .plan-selector {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .plan-option {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .plan-option input[type="radio"] {
+            display: none;
+        }
+        
+        .plan-option label {
+            display: block;
+            padding: 1.5rem;
+            background-color: var(--black);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .plan-option input[type="radio"]:checked + label {
+            border-color: var(--red);
+            background-color: rgba(210, 0, 0, 0.1);
+        }
+        
+        .plan-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--red);
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .plan-features {
+            font-size: 0.9rem;
+            color: var(--light-gray);
+        }
+        
+        .password-display {
+            background-color: var(--black);
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 2rem;
+            border: 1px dashed var(--red);
+        }
+        
+        .password-display h4 {
+            color: var(--light-gray);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .password-value {
+            font-size: 2rem;
+            letter-spacing: 5px;
+            color: var(--red);
+            font-weight: 700;
+        }
+        
+        .submit-btn {
+            display: block;
+            width: 100%;
+            background-color: var(--red);
+            color: var(--white);
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--light-red);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(210, 0, 0, 0.3);
+        }
+        
+        footer {
+            background-color: var(--gray);
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .copyright {
+            color: var(--light-gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .registration-box {
+                padding: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Black Monster</h1>
+            <p>Donde los monstruos se crean</p>
+        </div>
+    </header>
+    
+    <div class="registration-container">
+        <div class="registration-box">
+            <h2 class="section-title">Formulario de Inscripción</h2>
+            
+            <form id="registrationForm">
+                <div class="plan-selector">
+                    <div class="plan-option">
+                        <input type="radio" id="basic-plan" name="membership-plan" value="basico" checked>
+                        <label for="basic-plan">
+                            <div class="plan-name">Básico</div>
+                            <div class="plan-price">$29/mes</div>
+                            <div class="plan-features">Acceso a zonas básicas</div>
+                        </label>
+                    </div>
+                    <div class="plan-option">
+                        <input type="radio" id="premium-plan" name="membership-plan" value="premium">
+                        <label for="premium-plan">
+                            <div class="plan-name">Premium</div>
+                            <div class="plan-price">$49/mes</div>
+                            <div class="plan-features">Clases grupales incluidas</div>
+                        </label>
+                    </div>
+                    <div class="plan-option">
+                        <input type="radio" id="monster-plan" name="membership-plan" value="monster">
+                        <label for="monster-plan">
+                            <div class="plan-name">Monster</div>
+                            <div class="plan-price">$79/mes</div>
+                            <div class="plan-features">Acceso 24/7 y beneficios VIP</div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="full-name">Nombre Completo</label>
+                    <input type="text" id="full-name" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Teléfono</label>
+                    <input type="tel" id="phone" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">Edad</label>
+                    <input type="number" id="age" class="form-control" min="16" max="99" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emergency-contact">Contacto de Emergencia</label>
+                    <input type="text" id="emergency-contact" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="emergency-phone">Teléfono de Emergencia</label>
+                    <input type="tel" id="emergency-phone" class="form-control" required>
+                </div>
+                
+                <div class="password-display">
+                    <h4>Tu contraseña de acceso será:</h4>
+                    <div class="password-value" id="generated-password">----</div>
+                    <small>Esta contraseña de 4 dígitos será tu identificador para acceder al gimnasio</small>
+                </div>
+                
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" required> Acepto los términos y condiciones del gimnasio
+                    </label>
+                </div>
+                
+                <button type="submit" class="submit-btn">Completar Inscripción</button>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="copyright">
+            <p>&copy; 2023 Black Monster Gym. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Generar contraseña de 4 dígitos al cargar la página
+        document.addEventListener('DOMContentLoaded', function() {
+            generatePassword();
+            
+            // También generar nueva contraseña al hacer clic en cualquier parte del formulario
+            document.getElementById('registrationForm').addEventListener('click', function() {
+                generatePassword();
+            });
+        });
+        
+        function generatePassword() {
+            const password = Math.floor(1000 + Math.random() * 9000); // Número entre 1000 y 9999
+            document.getElementById('generated-password').textContent = password;
+        }
+        
+        // Manejar el envío del formulario
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Obtener todos los valores del formulario
+            const formData = {
+                plan: document.querySelector('input[name="membership-plan"]:checked').value,
+                fullName: document.getElementById('full-name').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                age: document.getElementById('age').value,
+                emergencyContact: document.getElementById('emergency-contact').value,
+                emergencyPhone: document.getElementById('emergency-phone').value,
+                password: document.getElementById('generated-password').textContent
+            };
+            
+            // Aquí normalmente enviarías los datos a un servidor
+            console.log('Datos del formulario:', formData);
+            
+            // Mostrar mensaje de éxito (en un caso real, redirigirías o mostrarías un mensaje)
+            alert(`¡Inscripción exitosa!\n\nTu contraseña de acceso es: ${formData.password}\n\nGuarda esta contraseña para acceder al gimnasio.`);
+            
+            // Resetear el formulario
+            this.reset();
+            generatePassword();
+        });
+    </script>
+</body>
+</html>
